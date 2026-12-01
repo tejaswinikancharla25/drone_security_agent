@@ -7,7 +7,7 @@ import os
 from flask import Flask, jsonify
 
 import config
-from database.db import init_db
+from database.db import get_db_connection, init_db
 from modules.drone_simulator import DroneSimulator
 from modules.video_processor import seed_sample_data
 from routes import agent_bp, alert_bp, dashboard_bp, search_bp, simulation_bp
@@ -46,6 +46,13 @@ def create_app(db_path: str | None = None, seed_initial_data: bool = True) -> Fl
     app.register_blueprint(alert_bp)
     app.register_blueprint(search_bp)
     app.register_blueprint(agent_bp)
+
+    @app.route("/health", methods=["GET"])
+    def health_check():
+        """Lightweight liveness/readiness check for cloud deployments."""
+        with get_db_connection(target_db) as conn:
+            conn.execute("SELECT 1").fetchone()
+        return jsonify({"status": "ok"}), 200
 
     @app.errorhandler(413)
     def file_too_large(_error):

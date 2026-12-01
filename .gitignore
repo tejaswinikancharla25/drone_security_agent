@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+.env.*
+
+# Runtime SQLite databases & uploaded/extracted media
+database/*.db
+database/*.db-wal
+database/*.db-shm
+uploads/videos/*
+!uploads/videos/.gitkeep
+static/extracted_frames/*
+!static/extracted_frames/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

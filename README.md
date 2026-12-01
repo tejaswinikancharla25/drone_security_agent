@@ -101,7 +101,25 @@ During development, AI coding assistance accelerated boilerplate generation (Fla
 
 ---
 
-## 7. Example Parameterized SQL Queries
+## 7. Production Deployment
+
+The repository includes `wsgi.py`, `Procfile`, and `Dockerfile` configured for single-worker, multi-threaded Gunicorn (`--workers 1 --threads 4 --timeout 120`) so the in-process `DroneSimulator` thread and SQLite WAL database stay consistent.
+
+- **Environment Variables**:
+  - `PORT` (default `5000` locally, `7860` in Docker)
+  - `SECRET_KEY` (set a strong random secret in production)
+  - `DRONE_DB_PATH` (optional path to persistent SQLite file, e.g. `/data/drone_security.db`)
+  - `FLASK_DEBUG` (`False` in production)
+- **Health Check**: `GET /health` returns `{"status": "ok"}` with HTTP `200`.
+- **Docker**:
+  ```bash
+  docker build -t drone-security-analyst .
+  docker run -p 7860:7860 -e SECRET_KEY="change-me" drone-security-analyst
+  ```
+
+---
+
+## 8. Example Parameterized SQL Queries
 
 **Find all truck events:**
 ```sql
@@ -128,7 +146,7 @@ WHERE substr(timestamp, -8) BETWEEN '00:00:00' AND '05:00:00';
 
 ---
 
-## 8. Submission & Documentation Artifacts
+## 9. Submission & Documentation Artifacts
 
 - **System Design Diagrams**: [docs/DESIGN_ARTIFACTS.md](docs/DESIGN_ARTIFACTS.md)
 - **Testing & Scalability Documentation**: [docs/TESTING_DOCUMENTATION.md](docs/TESTING_DOCUMENTATION.md)

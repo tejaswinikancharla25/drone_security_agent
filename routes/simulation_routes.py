@@ -149,5 +149,11 @@ def upload_real_video():
     except Exception as exc:
         logger.exception("Failed to process uploaded video: %s", exc)
         return jsonify({"error": f"Failed to process video: {exc}"}), 500
+    finally:
+        if os.path.exists(save_path):
+            try:
+                os.remove(save_path)
+            except OSError:
+                logger.warning("Could not remove temporary upload: %s", save_path)
 
     return jsonify({"uploaded": True, "filename": safe_name, **summary}), 201

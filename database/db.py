@@ -31,6 +31,7 @@ def get_db_connection(db_path: Optional[str] = None):
     conn = sqlite3.connect(target_path, timeout=15.0, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
+    conn.execute("PRAGMA busy_timeout = 15000;")
     try:
         yield conn
         conn.commit()
@@ -48,6 +49,8 @@ def init_db(db_path: Optional[str] = None) -> None:
         schema_sql = schema_file.read()
 
     with get_db_connection(db_path) as conn:
+        if (db_path or config.DATABASE_PATH) != ":memory:":
+            conn.execute("PRAGMA journal_mode = WAL;")
         conn.executescript(schema_sql)
         # Seed default settings if not present
         for key, value in config.DEFAULT_SECURITY_SETTINGS.items():

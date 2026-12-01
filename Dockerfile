@@ -14,4 +14,4 @@ COPY . .
 ENV PORT=7860
 EXPOSE 7860
 
-CMD ["sh", "-c", "python -m gunicorn wsgi:app --workers 1 --threads 4 --bind 0.0.0.0:${PORT:-7860}"]
+CMD ["sh", "-c", "python -m gunicorn wsgi:app --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:${PORT:-7860}"]
