@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Event Logs | Drone Security Analyst{% endblock %}
+{% block page_heading %}Chronological Security &amp; Activity Logs{% endblock %}
+
+{% block content %}
+<div class="panel-card">
+  <div class="panel-header flex-wrap">
+    <h2 class="panel-title">Event History</h2>
+    <div class="d-flex gap-2 flex-wrap">
+      <select id="logFilterLocation" class="form-select form-select-dark form-select-sm" style="width: auto;">
+        <option value="">All Locations</option>
+        {% for loc in locations %}
+        <option value="{{ loc }}">{{ loc }}</option>
+        {% endfor %}
+      </select>
+      <select id="logFilterType" class="form-select form-select-dark form-select-sm" style="width: auto;">
+        <option value="">All Event Types</option>
+        <option value="Restricted Zone Intrusion">Restricted Zone Intrusion</option>
+        <option value="Loitering">Loitering</option>
+        <option value="Night-Time Activity">Night-Time Activity</option>
+        <option value="Vehicle Detection">Vehicle Detection</option>
+        <option value="Person Detection">Person Detection</option>
+        <option value="Normal Activity">Normal Activity</option>
+      </select>
+      <select id="logSortDir" class="form-select form-select-dark form-select-sm" style="width: auto;">
+        <option value="DESC">Newest First</option>
+        <option value="ASC">Oldest First</option>
+      </select>
+      <button class="btn btn-sm btn-outline-info" onclick="loadEventLogs()">Apply</button>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table-dark-custom">
+      <thead>
+        <tr>
+          <th>Log ID</th>
+          <th>Timestamp</th>
+          <th>Location</th>
+          <th>Detected Object</th>
+          <th>Event Type</th>
+          <th>Description</th>
+          <th>Frame</th>
+        </tr>
+      </thead>
+      <tbody id="eventLogsBody">
+        <tr><td colspan="7" class="text-muted">Loading event logs...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadEventLogs() {
+  const params = new URLSearchParams();
+  const loc = document.getElementById('logFilterLocation').value;
+  const ev = document.getElementById('logFilterType').value;
+  const dir = document.getElementById('logSortDir').value;
+  if (loc) params.append('location', loc);
+  if (ev) params.append('event_type', ev);
+  params.append('sort_by', 'timestamp');
+  params.append('sort_dir', dir);
+
+  const res = await fetch(`/api/logs?${params.toString()}`);
+  const data = await res.json();
+  const logs = data.logs || [];
+  const tbody = document.getElementById('eventLogsBody');
+
+  if (!logs.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">No event logs match filters.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = logs.map(l => `
+    <tr>
+      <td>#${l.log_id}</td>
+      <td class="small text-nowrap">${l.timestamp}</td>
+      <td>${l.location}</td>
+      <td><span class="text-info fw-semibold">${l.detected_object}</span></td>
+      <td>${l.event_type}</td>
+      <td>${l.description}</td>
+      <td><button class="btn btn-sm btn-outline-info py-0 px-2" onclick="openFrameDetailModal(${l.frame_id})">Frame #${l.frame_id}</button></td>
+    </tr>
+  `).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadEventLogs();
+  ['logFilterLocation', 'logFilterType', 'logSortDir'].forEach(id => {
+    document.getElementById(id).addEventListener('change', loadEventLogs);
+  });
+});
+</script>
+{% endblock %}

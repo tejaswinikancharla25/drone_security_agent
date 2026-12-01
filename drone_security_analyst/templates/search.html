@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Frame Index &amp; Search | Drone Security Analyst{% endblock %}
+{% block page_heading %}Frame-by-Frame SQLite Index &amp; Search{% endblock %}
+
+{% block content %}
+<div class="panel-card mb-4">
+  <div class="panel-header flex-wrap">
+    <h2 class="panel-title">Search Indexed Video Frames</h2>
+    <div class="d-flex flex-wrap gap-1">
+      <button type="button" class="btn btn-sm btn-outline-info" onclick="runFrameSearch('trucks')">Truck Events</button>
+      <button type="button" class="btn btn-sm btn-outline-info" onclick="runFrameSearch('people')">Person Detections</button>
+      <button type="button" class="btn btn-sm btn-outline-info" onclick="runFrameSearch('main_gate')">Main Gate</button>
+      <button type="button" class="btn btn-sm btn-outline-warning" onclick="runFrameSearch('midnight')">Midnight (00:00–05:00)</button>
+      <button type="button" class="btn btn-sm btn-outline-danger" onclick="runFrameSearch('restricted_area')">Restricted Area</button>
+      <button type="button" class="btn btn-sm btn-outline-danger" onclick="runFrameSearch('high_alerts')">High-Priority Alerts</button>
+    </div>
+  </div>
+
+  <form id="frameSearchForm" class="row g-2">
+    <div class="col-md-2">
+      <label class="form-label small text-muted">Detected Object</label>
+      <select id="searchObject" class="form-select form-select-dark form-select-sm">
+        <option value="">Any Object</option>
+        <option value="person">Person</option>
+        <option value="car">Car</option>
+        <option value="truck">Truck</option>
+        <option value="motorcycle">Motorcycle</option>
+        <option value="bicycle">Bicycle</option>
+        <option value="bus">Bus</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small text-muted">Location</label>
+      <select id="searchLocation" class="form-select form-select-dark form-select-sm">
+        <option value="">All Zones</option>
+        {% for loc in locations %}
+        <option value="{{ loc }}">{{ loc }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small text-muted">Start Time</label>
+      <input id="searchStartTime" type="text" class="form-control form-control-dark form-control-sm" placeholder="00:00 or YYYY-MM-DD HH:MM" />
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small text-muted">End Time</label>
+      <input id="searchEndTime" type="text" class="form-control form-control-dark form-control-sm" placeholder="05:00 or YYYY-MM-DD HH:MM" />
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small text-muted">Event Type</label>
+      <select id="searchEventType" class="form-select form-select-dark form-select-sm">
+        <option value="">All Events</option>
+        <option value="Restricted Zone Intrusion">Restricted Zone Intrusion</option>
+        <option value="Loitering">Loitering</option>
+        <option value="Night-Time Activity">Night-Time Activity</option>
+        <option value="Vehicle Detection">Vehicle Detection</option>
+        <option value="Person Detection">Person Detection</option>
+        <option value="Normal Activity">Normal Activity</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small text-muted">Keyword (Brand/Color)</label>
+      <input id="searchKeyword" type="text" class="form-control form-control-dark form-control-sm" placeholder="e.g. Ford, blue" />
+    </div>
+    <div class="col-12 d-flex gap-2 mt-2">
+      <button type="submit" class="btn btn-cyan btn-sm">Run Indexed Search</button>
+      <button type="button" class="btn btn-outline-light btn-sm" onclick="resetSearchFilters()">Reset Filters</button>
+    </div>
+  </form>
+</div>
+
+<div class="panel-card">
+  <div class="panel-header">
+    <h2 class="panel-title">Matching Indexed Frames</h2>
+    <span id="searchResultCount" class="badge bg-info text-dark">0 matching frames</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table-dark-custom">
+      <thead>
+        <tr>
+          <th>Frame ID</th>
+          <th>Timestamp</th>
+          <th>Location</th>
+          <th>Description</th>
+          <th>Detected Objects</th>
+          <th>Event Type</th>
+          <th>Alert / Details</th>
+        </tr>
+      </thead>
+      <tbody id="searchResultsBody">
+        <tr><td colspan="7" class="text-muted">Running search...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/search.js') }}"></script>
+{% endblock %}

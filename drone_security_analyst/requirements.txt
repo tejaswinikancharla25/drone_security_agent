@@ -1,0 +1,13 @@
+Flask>=3.0.0
+gunicorn>=21.2.0; sys_platform != "win32"
+opencv-python-headless>=4.8.0
+numpy>=1.24.0
+pandas>=2.0.0
+Pillow>=10.0.0
+pytest>=8.0.0
+# Optional for real-video YOLOv8 detection, BLIP/CLIP VLM, and LangChain orchestration:
+# ultralytics>=8.0.0
+# transformers>=4.40.0
+# torch>=2.2.0
+# langchain>=0.2.0
+# langchain-core>=0.2.0

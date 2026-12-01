@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Settings | Drone Security Analyst{% endblock %}
+{% block page_heading %}Security Rule Engine &amp; Threshold Settings{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="panel-card">
+      <div class="panel-header">
+        <h2 class="panel-title">Configurable Security Parameters</h2>
+        <span class="small text-muted">Persisted in SQLite</span>
+      </div>
+      <form id="settingsForm" class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label small text-muted">Night Monitoring Start Hour (0–23)</label>
+          <input id="nightStartHour" type="number" min="0" max="23" value="{{ settings.night_start_hour }}" class="form-control form-control-dark" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small text-muted">Night Monitoring End Hour (0–23)</label>
+          <input id="nightEndHour" type="number" min="0" max="23" value="{{ settings.night_end_hour }}" class="form-control form-control-dark" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small text-muted">Loitering Duration Threshold (minutes)</label>
+          <input id="loiteringMinutes" type="number" min="1" max="120" value="{{ settings.loitering_duration_minutes }}" class="form-control form-control-dark" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small text-muted">Low Battery Warning Threshold (%)</label>
+          <input id="batteryThreshold" type="number" min="5" max="90" value="{{ settings.battery_warning_threshold }}" class="form-control form-control-dark" />
+        </div>
+
+        <div class="col-12">
+          <label class="form-label small text-muted">Restricted Areas (Intrusion Rules Apply)</label>
+          <div class="d-flex flex-wrap gap-3 p-3 rounded bg-dark border border-secondary">
+            {% for loc in locations %}
+            <div class="form-check">
+              <input class="form-check-input restricted-area-checkbox" type="checkbox" value="{{ loc }}" id="ra_{{ loop.index }}"
+                {% if loc in settings.restricted_areas %}checked{% endif %}>
+              <label class="form-check-label small" for="ra_{{ loop.index }}">{{ loc }}</label>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label small text-muted">Active Security Rules</label>
+          <div class="row g-2 p-3 rounded bg-dark border border-secondary">
+            <div class="col-md-6 form-check">
+              <input class="form-check-input" type="checkbox" id="ruleRestricted" {% if settings.rules_enabled.restricted_area_intrusion %}checked{% endif %}>
+              <label class="form-check-label small" for="ruleRestricted">Rule 1: Restricted Area Intrusion (HIGH)</label>
+            </div>
+            <div class="col-md-6 form-check">
+              <input class="form-check-input" type="checkbox" id="ruleNightGate" {% if settings.rules_enabled.night_person_main_gate %}checked{% endif %}>
+              <label class="form-check-label small" for="ruleNightGate">Rule 2: Person at Main Gate During Night (MEDIUM)</label>
+            </div>
+            <div class="col-md-6 form-check">
+              <input class="form-check-input" type="checkbox" id="ruleLoitering" {% if settings.rules_enabled.loitering_detection %}checked{% endif %}>
+              <label class="form-check-label small" for="ruleLoitering">Rule 3: Loitering Detection (HIGH)</label>
+            </div>
+            <div class="col-md-6 form-check">
+              <input class="form-check-input" type="checkbox" id="ruleNightVehicle" {% if settings.rules_enabled.night_vehicle_activity %}checked{% endif %}>
+              <label class="form-check-label small" for="ruleNightVehicle">Rule 4: Night-Time Vehicle Activity (MEDIUM)</label>
+            </div>
+            <div class="col-md-6 form-check">
+              <input class="form-check-input" type="checkbox" id="ruleLowBattery" {% if settings.rules_enabled.low_drone_battery %}checked{% endif %}>
+              <label class="form-check-label small" for="ruleLowBattery">Rule 5: Low Drone Battery Operational Alert (HIGH)</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 d-flex align-items-center gap-3">
+          <button type="submit" class="btn btn-cyan">Save Settings</button>
+          <span id="settingsSaveMsg" class="small text-muted"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="panel-card h-100">
+      <div class="panel-header">
+        <h2 class="panel-title">Rule Policy Reference</h2>
+      </div>
+      <ul class="small text-muted ps-3 mb-0" style="line-height: 1.75;">
+        <li><strong class="text-danger">HIGH:</strong> Restricted Zone Intrusion (person or vehicle).</li>
+        <li><strong class="text-danger">HIGH:</strong> Loitering (same person location for &ge; configured minutes across multiple frames).</li>
+        <li><strong class="text-danger">HIGH:</strong> Low Drone Battery below configured percentage.</li>
+        <li><strong class="text-warning">MEDIUM:</strong> Person at Main Gate during night hours.</li>
+        <li><strong class="text-warning">MEDIUM:</strong> Vehicle activity during night hours.</li>
+        <li><strong class="text-success">NORMAL:</strong> Daytime routine activity is logged without false alerts.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('settingsSaveMsg');
+  const restrictedAreas = Array.from(document.querySelectorAll('.restricted-area-checkbox:checked'))
+    .map(cb => cb.value);
+
+  const payload = {
+    night_start_hour: parseInt(document.getElementById('nightStartHour').value, 10),
+    night_end_hour: parseInt(document.getElementById('nightEndHour').value, 10),
+    loitering_duration_minutes: parseInt(document.getElementById('loiteringMinutes').value, 10),
+    battery_warning_threshold: parseInt(document.getElementById('batteryThreshold').value, 10),
+    restricted_areas: restrictedAreas,
+    rules_enabled: {
+      restricted_area_intrusion: document.getElementById('ruleRestricted').checked,
+      night_person_main_gate: document.getElementById('ruleNightGate').checked,
+      loitering_detection: document.getElementById('ruleLoitering').checked,
+      night_vehicle_activity: document.getElementById('ruleNightVehicle').checked,
+      low_drone_battery: document.getElementById('ruleLowBattery').checked,
+    },
+  };
+
+  const res = await fetch('/api/settings', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (res.ok) {
+    msg.textContent = 'Settings saved successfully to SQLite.';
+    msg.className = 'small text-success';
+  } else {
+    msg.textContent = data.error || 'Failed to save settings.';
+    msg.className = 'small text-danger';
+  }
+});
+</script>
+{% endblock %}

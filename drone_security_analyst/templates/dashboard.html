@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Overview Dashboard | Drone Security Analyst{% endblock %}
+{% block page_heading %}Surveillance Overview Dashboard{% endblock %}
+
+{% block content %}
+<!-- KPI Strip -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="kpi-card">
+      <div class="kpi-label">Frames Processed</div>
+      <div class="kpi-value" id="kpiFrames">0</div>
+      <div class="kpi-sub">Indexed in SQLite</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="kpi-card">
+      <div class="kpi-label">Detected Objects</div>
+      <div class="kpi-value" id="kpiObjects">0</div>
+      <div class="kpi-sub">People &amp; Vehicles</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Alerts</div>
+      <div class="kpi-value" id="kpiAlerts">0</div>
+      <div class="kpi-sub">Rule-Engine Events</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="kpi-card">
+      <div class="kpi-label">High Priority</div>
+      <div class="kpi-value text-danger" id="kpiHighAlerts">0</div>
+      <div class="kpi-sub">Critical Violations</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="kpi-card">
+      <div class="kpi-label">Active Drones</div>
+      <div class="kpi-value text-info" id="kpiDrones">1</div>
+      <div class="kpi-sub">Patrol Fleet</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="kpi-card">
+      <div class="kpi-label">Drone Battery</div>
+      <div class="kpi-value text-success" id="kpiBattery">--%</div>
+      <div class="kpi-sub">DRONE_001 Telemetry</div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-6 col-xl-3">
+    <div class="panel-card h-100">
+      <div class="panel-header">
+        <h2 class="panel-title">Object Distribution</h2>
+      </div>
+      <div class="chart-container">
+        <canvas id="chartObjects"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6 col-xl-3">
+    <div class="panel-card h-100">
+      <div class="panel-header">
+        <h2 class="panel-title">Alerts by Priority</h2>
+      </div>
+      <div class="chart-container">
+        <canvas id="chartPriorities"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6 col-xl-3">
+    <div class="panel-card h-100">
+      <div class="panel-header">
+        <h2 class="panel-title">Events by Location</h2>
+      </div>
+      <div class="chart-container">
+        <canvas id="chartLocations"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6 col-xl-3">
+    <div class="panel-card h-100">
+      <div class="panel-header">
+        <h2 class="panel-title">Events Over Time</h2>
+      </div>
+      <div class="chart-container">
+        <canvas id="chartTimeline"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Alerts & Recent Event Logs -->
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="panel-card h-100">
+      <div class="panel-header">
+        <h2 class="panel-title">Latest Security Alerts</h2>
+        <a href="/alerts" class="btn btn-sm btn-outline-info">Manage Alerts</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table-dark-custom">
+          <thead>
+            <tr>
+              <th>Priority</th>
+              <th>Alert</th>
+              <th>Location</th>
+              <th>Time</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recentAlertsBody">
+            <tr><td colspan="5" class="text-muted">Loading alerts...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="panel-card h-100">
+      <div class="panel-header">
+        <h2 class="panel-title">Recent Indexed Detections</h2>
+        <a href="/search" class="btn btn-sm btn-outline-info">Search Index</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table-dark-custom">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Location</th>
+              <th>Object</th>
+              <th>Classification</th>
+              <th>Frame</th>
+            </tr>
+          </thead>
+          <tbody id="recentLogsBody">
+            <tr><td colspan="5" class="text-muted">Loading logs...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,264 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+6 0 obj << /Length 7359 >> stream
+1.00 w 0.059 0.161 0.322 rg 46.00 712.00 503.00 84.00 re f
+1.00 w 0.000 0.831 1.000 rg 46.00 712.00 6.00 84.00 re f
+BT /F2 20.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 64.00 768.00 Tm (Drone Security Analyst Agent) Tj ET
+BT /F1 10.5 Tf 0.490 0.830 0.990 rg 1 0 0 1 64.00 748.00 Tm (Technical Architecture, Design Choices, Validation & Results Report) Tj ET
+BT /F1 8.5 Tf 0.800 0.840 0.880 rg 1 0 0 1 64.00 728.00 Tm (Date: December 1, 2026  |  Python 3.10, Flask, SQLite, OpenCV, YOLOv8 / BLIP-ready VLM, Chart.js) Tj ET
+BT /F2 13.0 Tf 0.059 0.161 0.322 rg 1 0 0 1 46.00 676.00 Tm (1. Executive Summary & Approach to the Problem) Tj ET
+1.60 w 0.008 0.518 0.780 RG 46.00 670.00 m 549.00 670.00 l S
+BT /F1 9.8 Tf 0.118 0.161 0.231 rg 1 0 0 1 46.00 648.00 Tm (Autonomous security drones generate continuous video frames and GPS telemetry streams across) Tj ET
+BT /F1 9.8 Tf 0.118 0.161 0.231 rg 1 0 0 1 46.00 634.00 Tm (multi-zone properties. Manual video scrubbing is slow and reactive. We designed and built an) Tj ET
+BT /F1 9.8 Tf 0.118 0.161 0.231 rg 1 0 0 1 46.00 620.00 Tm (end-to-end Drone Security Analyst Agent prototype that unifies simulated drone patrol telemetry,) Tj ET
+BT /F1 9.8 Tf 0.118 0.161 0.231 rg 1 0 0 1 46.00 606.00 Tm (dual-mode video ingestion \(offline text-described frames and OpenCV MP4/AVI extraction\), AI object) Tj ET
+BT /F1 9.8 Tf 0.118 0.161 0.231 rg 1 0 0 1 46.00 592.00 Tm (detection, scene captioning, rolling cross-frame context management, a 6-rule alert engine, and) Tj ET
+BT /F1 9.8 Tf 0.118 0.161 0.231 rg 1 0 0 1 46.00 578.00 Tm (SQLite frame indexing.) Tj ET
+0.80 w 0.973 0.980 0.988 rg 0.796 0.835 0.882 RG 46.00 442.00 503.00 128.00 re B
+1.00 w 0.059 0.161 0.322 rg 58.00 526.00 108.00 32.00 re f
+BT /F2 8.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 64.00 544.00 Tm (1. Drone Simulator) Tj ET
+BT /F1 7.0 Tf 0.880 0.950 1.000 rg 1 0 0 1 64.00 533.00 Tm (Telemetry & MP4/Text) Tj ET
+1.40 w 0.008 0.518 0.780 RG 166.00 542.00 m 184.00 542.00 l S
+1.00 w 0.008 0.518 0.780 rg 184.00 526.00 108.00 32.00 re f
+BT /F2 8.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 190.00 544.00 Tm (2. Detection & VLM) Tj ET
+BT /F1 7.0 Tf 0.880 0.950 1.000 rg 1 0 0 1 190.00 533.00 Tm (YOLO/Text + BLIP/CV) Tj ET
+1.40 w 0.008 0.518 0.780 RG 292.00 542.00 m 310.00 542.00 l S
+1.00 w 0.008 0.518 0.780 rg 310.00 526.00 108.00 32.00 re f
+BT /F2 8.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 316.00 544.00 Tm (3. Context & Rules) Tj ET
+BT /F1 7.0 Tf 0.880 0.950 1.000 rg 1 0 0 1 316.00 533.00 Tm (8-Frame Window) Tj ET
+1.40 w 0.008 0.518 0.780 RG 418.00 542.00 m 436.00 542.00 l S
+1.00 w 0.600 0.106 0.106 rg 436.00 526.00 108.00 32.00 re f
+BT /F2 8.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 442.00 544.00 Tm (4. Alert Engine) Tj ET
+BT /F1 7.0 Tf 0.880 0.950 1.000 rg 1 0 0 1 442.00 533.00 Tm (6 Rules + Dedup) Tj ET
+1.20 w 0.008 0.518 0.780 RG 238.00 526.00 m 238.00 506.00 l S
+1.20 w 0.008 0.518 0.780 RG 364.00 526.00 m 364.00 506.00 l S
+1.20 w 0.008 0.518 0.780 RG 490.00 526.00 m 490.00 506.00 l S
+1.00 w 0.118 0.161 0.231 rg 184.00 472.00 234.00 34.00 re f
+BT /F2 8.5 Tf 0.000 0.831 1.000 rg 1 0 0 1 196.00 492.00 Tm (5. SQLite Frame-by-Frame Index \(7 Tables\)) Tj ET
+BT /F1 7.2 Tf 1.000 1.000 1.000 rg 1 0 0 1 196.00 480.00 Tm (frames | objects | telemetry | logs | alerts | agent_insights | settings) Tj ET
+1.40 w 0.008 0.518 0.780 RG 418.00 489.00 m 436.00 489.00 l S
+1.00 w 0.059 0.463 0.431 rg 436.00 472.00 108.00 34.00 re f
+BT /F2 8.2 Tf 1.000 1.000 1.000 rg 1 0 0 1 444.00 492.00 Tm (6. Control Room UI) Tj ET
+BT /F1 7.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 444.00 480.00 Tm (Charts, Search, Summary, Q&A) Tj ET
+BT /F1 8.0 Tf 0.350 0.420 0.520 rg 1 0 0 1 166.00 448.00 Tm (Figure 1: End-to-End Architecture of the Drone Security Analyst Agent) Tj ET
+BT /F2 13.0 Tf 0.059 0.161 0.322 rg 1 0 0 1 46.00 410.00 Tm (2. Key Assumptions Made) Tj ET
+1.60 w 0.008 0.518 0.780 RG 46.00 404.00 m 549.00 404.00 l S
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 382.00 Tm (- Hardware-Free Prototype: No physical drone or paid external APIs are required. Telemetry) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 368.50 Tm (coordinates \(centered near 17.4401, 78.3489\) across 7 zones are explicitly labeled as simulated demo) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 355.00 Tm (coordinates.) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 339.50 Tm (- Offline-First Modular Fallbacks: Optional libraries \(ultralytics YOLOv8, Hugging Face transformers) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 326.00 Tm (BLIP, langchain-core\) plug in cleanly when installed; deterministic local fallbacks enable immediate) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 312.50 Tm (offline execution.) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 297.00 Tm (- Strict Confidence Integrity: Simulated text parsing never fabricates confidence scores \(stored as) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 283.50 Tm (NULL in SQLite\); numeric confidence \(0.0-1.0\) is saved only for real neural inference \(YOLO\).) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 268.00 Tm (- Curated 16-Frame Dataset: First startup seeds 16 representative scenarios covering normal daytime) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 254.50 Tm (trucks/cars, multi-frame loitering, restricted-zone intrusions, midnight events \(00:00-05:00\), and) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 241.00 Tm (low battery \(15%\).) Tj ET
+BT /F2 13.0 Tf 0.059 0.161 0.322 rg 1 0 0 1 46.00 215.50 Tm (3. Justification of Tools & Architectural Design) Tj ET
+1.60 w 0.008 0.518 0.780 RG 46.00 209.50 m 549.00 209.50 l S
+1.00 w 0.059 0.161 0.322 rg 46.00 175.50 503.00 22.00 re f
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 1 0 0 1 51.00 183.50 Tm (Design Dimension) Tj ET
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 1 0 0 1 159.00 183.50 Tm (Selected Implementation) Tj ET
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 1 0 0 1 344.00 183.50 Tm (Justification vs. Alternatives) Tj ET
+0.60 w 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 46.00 106.00 503.00 69.50 re B
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 161.50 Tm (VLM: BLIP vs. CLIP) Tj ET
+0.60 w 0.796 0.835 0.882 RG 154.00 106.00 m 154.00 175.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 159.00 161.50 Tm (VLMCaptionerManager targeting BLIP) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 159.00 150.00 Tm (\(Salesforce/blip-image-captioning-base\)) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 159.00 138.50 Tm (+ OpenCV heuristic fallback) Tj ET
+0.60 w 0.796 0.835 0.882 RG 339.00 106.00 m 339.00 175.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 344.00 161.50 Tm (CLIP scores fixed prompt labels, whereas BLIP) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 344.00 150.00 Tm (generates free-form scene captions needed for) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 344.00 138.50 Tm (logs, summaries, and Q&A. Categorical) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 344.00 127.00 Tm (detection is handled cleanly by) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 344.00 115.50 Tm (ObjectDetectorManager.) Tj ET
+0.60 w 0.796 0.835 0.882 RG 46.00 38.00 m 549.00 38.00 l S
+BT /F1 8.0 Tf 0.350 0.420 0.520 rg 1 0 0 1 46.00 24.00 Tm (Drone Security Analyst Agent - Technical Report) Tj ET
+BT /F1 8.0 Tf 0.350 0.420 0.520 rg 1 0 0 1 497.00 24.00 Tm (Page 1 of 3) Tj ET
+endstream endobj
+7 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >> endobj
+8 0 obj << /Length 9209 >> stream
+0.60 w 0.973 0.980 0.988 rg 0.796 0.835 0.882 RG 46.00 726.50 503.00 69.50 re B
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 782.00 Tm (Context & Agent) Tj ET
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 770.50 Tm (Design) Tj ET
+0.60 w 0.796 0.835 0.882 RG 154.00 726.50 m 154.00 796.00 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 159.00 782.00 Tm (RollingContextManager \(8-frame SQLite) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 159.00 770.50 Tm (window\) + grounded SecurityAnalystAgent) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 159.00 759.00 Tm (\(LangChain-ready\)) Tj ET
+0.60 w 0.796 0.835 0.882 RG 339.00 726.50 m 339.00 796.00 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 344.00 782.00 Tm (Stateless single-frame prompts misclassify) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 344.00 770.50 Tm (loitering. Querying consecutive person) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 344.00 759.00 Tm (timestamps \(frame_id < current\) enforces) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 344.00 747.50 Tm (multi-frame loitering \(>= 5 min\) and grounds) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 344.00 736.00 Tm (Q&A strictly in SQLite.) Tj ET
+0.60 w 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 46.00 680.00 503.00 46.50 re B
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 712.50 Tm (Frame-by-Frame) Tj ET
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 701.00 Tm (Indexing) Tj ET
+0.60 w 0.796 0.835 0.882 RG 154.00 680.00 m 154.00 726.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 159.00 712.50 Tm (SQLite relational schema with 5 required) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 159.00 701.00 Tm (indexes + parameterized SQL queries) Tj ET
+0.60 w 0.796 0.835 0.882 RG 339.00 680.00 m 339.00 726.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 344.00 712.50 Tm (Eliminates full-video manual review, prevents) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 344.00 701.00 Tm (SQL injection, and delivers 4.40 ms search +) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 344.00 689.50 Tm (summary latency across 100 indexed frames.) Tj ET
+BT /F2 13.0 Tf 0.059 0.161 0.322 rg 1 0 0 1 46.00 650.00 Tm (4. Observed Results, Bonus Features & Validation) Tj ET
+1.60 w 0.008 0.518 0.780 RG 46.00 644.00 m 549.00 644.00 l S
+1.00 w 0.941 0.976 1.000 rg 46.00 571.00 503.00 61.00 re f
+1.00 w 0.008 0.518 0.780 rg 46.00 571.00 4.50 61.00 re f
+BT /F2 9.8 Tf 0.059 0.161 0.322 rg 1 0 0 1 60.00 616.00 Tm (Bonus Feature #1 -- 1-Sentence Video / Patrol Executive Summary \(Verified Output\):) Tj ET
+BT /F1 9.4 Tf 0.118 0.161 0.231 rg 1 0 0 1 60.00 600.00 Tm ("Across 16 analyzed frames across 7 property zones, the drone detected 8 person, 3 truck, 3 car, 1) Tj ET
+BT /F1 9.4 Tf 0.118 0.161 0.231 rg 1 0 0 1 60.00 586.50 Tm (bus, triggering 4 HIGH and 3 MEDIUM security alerts \(primary hotspot: Main Gate with 3 frames\).") Tj ET
+1.00 w 0.059 0.161 0.322 rg 46.00 539.00 503.00 22.00 re f
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 1 0 0 1 51.00 547.00 Tm (Feature / Check) Tj ET
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 1 0 0 1 166.00 547.00 Tm (Input / Scenario) Tj ET
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 1 0 0 1 321.00 547.00 Tm (Verified Output) Tj ET
+0.60 w 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 46.00 469.50 503.00 69.50 re B
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 525.00 Tm (Frame Insight &) Tj ET
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 513.50 Tm (Recommendation) Tj ET
+0.60 w 0.796 0.835 0.882 RG 161.00 469.50 m 161.00 539.00 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 166.00 525.00 Tm (Frame #16 \(02:18:00, Perimeter) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 166.00 513.50 Tm (Boundary, Battery 15%\)) Tj ET
+0.60 w 0.796 0.835 0.882 RG 316.00 469.50 m 316.00 539.00 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 525.00 Tm (Caption: "Drone feed at Perimeter Boundary: Person) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 513.50 Tm (patrolling along outer perimeter boundary.") Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 502.00 Tm (Recommendation: "CRITICAL BATTERY \(15%\): Abort) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 490.50 Tm (patrol loop and trigger Return-to-Home \(RTH\) landing) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 479.00 Tm (immediately...") Tj ET
+0.60 w 0.973 0.980 0.988 rg 0.796 0.835 0.882 RG 46.00 423.00 503.00 46.50 re B
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 455.50 Tm (Bonus Feature #2: Q&A) Tj ET
+0.60 w 0.796 0.835 0.882 RG 161.00 423.00 m 161.00 469.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 166.00 455.50 Tm ("What objects were in the video?") Tj ET
+0.60 w 0.796 0.835 0.882 RG 316.00 423.00 m 316.00 469.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 455.50 Tm ("Detected objects across 16 indexed frames: Person:) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 444.00 Tm (8, Car: 3, Truck: 3, Bicycle: 1, Bus: 1, Motorcycle:) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 432.50 Tm (1.") Tj ET
+0.60 w 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 46.00 365.00 503.00 58.00 re B
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 409.00 Tm (Bonus Feature #2: Q&A) Tj ET
+0.60 w 0.796 0.835 0.882 RG 161.00 365.00 m 161.00 423.00 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 166.00 409.00 Tm ("What happened between 00:00 and) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 166.00 397.50 Tm (05:00?") Tj ET
+0.60 w 0.796 0.835 0.882 RG 316.00 365.00 m 316.00 423.00 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 409.00 Tm ("Found 5 matching frame\(s\) for time='00:00-05:00'.) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 397.50 Tm (Highlights: Frame #16 \(02:18:00 @ Perimeter) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 386.00 Tm (Boundary\); Frame #15 \(02:10:00 @ Garage\); Frame #14) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 374.50 Tm (\(01:20:00 @ Restricted Area\)...") Tj ET
+0.60 w 0.973 0.980 0.988 rg 0.796 0.835 0.882 RG 46.00 318.50 503.00 46.50 re B
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 351.00 Tm (Automated QA Suite) Tj ET
+0.60 w 0.796 0.835 0.882 RG 161.00 318.50 m 161.00 365.00 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 166.00 351.00 Tm (pytest -v \(22 test cases,) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 166.00 339.50 Tm (isolated temp DBs\)) Tj ET
+0.60 w 0.796 0.835 0.882 RG 316.00 318.50 m 316.00 365.00 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 351.00 Tm (22 passed in 6.96s \(TC01-TC12, OpenCV synthetic AVI) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 339.50 Tm (extraction, VLM fallback, Q&A, and 100-frame batch) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 328.00 Tm (test\).) Tj ET
+0.60 w 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 46.00 272.00 503.00 46.50 re B
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 304.50 Tm (100-Frame Scalability) Tj ET
+0.60 w 0.796 0.835 0.882 RG 161.00 272.00 m 161.00 318.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 166.00 304.50 Tm (100 sequential frames across 5) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 166.00 293.00 Tm (property zones) Tj ET
+0.60 w 0.796 0.835 0.882 RG 316.00 272.00 m 316.00 318.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 304.50 Tm (Full pipeline ingestion: 2.015s \(~20.2 ms/frame\).) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 293.00 Tm (Indexed SQL truck search \(34 hits\) + summary: 4.40) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 321.00 281.50 Tm (ms.) Tj ET
+1.00 w 1.000 0.984 0.922 rg 46.00 174.00 503.00 88.00 re f
+1.00 w 0.851 0.467 0.024 rg 46.00 174.00 4.50 88.00 re f
+BT /F2 9.8 Tf 0.059 0.161 0.322 rg 1 0 0 1 60.00 246.00 Tm (Demo Video Reference \(Voiceover Walkthrough Guide\):) Tj ET
+BT /F1 9.4 Tf 0.118 0.161 0.231 rg 1 0 0 1 60.00 230.00 Tm (A complete 5-minute narrated demo script covering video processing, rolling context summaries,) Tj ET
+BT /F1 9.4 Tf 0.118 0.161 0.231 rg 1 0 0 1 60.00 216.50 Tm (agent recommendations, bonus Q&A, and the scalability test is in) Tj ET
+BT /F1 9.4 Tf 0.118 0.161 0.231 rg 1 0 0 1 60.00 203.00 Tm (docs/DEMO_VIDEO_VOICEOVER_SCRIPT.md. Recorded Video Link: [Insert Google Drive / screen recording) Tj ET
+BT /F1 9.4 Tf 0.118 0.161 0.231 rg 1 0 0 1 60.00 189.50 Tm (URL with voiceover before submission]) Tj ET
+BT /F2 13.0 Tf 0.059 0.161 0.322 rg 1 0 0 1 46.00 144.00 Tm (5. AI Tools & Engineering Workflow Impact) Tj ET
+1.60 w 0.008 0.518 0.780 RG 46.00 138.00 m 549.00 138.00 l S
+BT /F1 9.8 Tf 0.118 0.161 0.231 rg 1 0 0 1 46.00 116.00 Tm (AI coding assistance accelerated boilerplate scaffolding \(Flask blueprints, Bootstrap 5 dark-navy) Tj ET
+BT /F1 9.8 Tf 0.118 0.161 0.231 rg 1 0 0 1 46.00 102.00 Tm (layout, Chart.js setup, and pytest structure\), while core domain logic, edge-case hardening, and) Tj ET
+BT /F1 9.8 Tf 0.118 0.161 0.231 rg 1 0 0 1 46.00 88.00 Tm (verification were explicitly engineered and validated:) Tj ET
+0.60 w 0.796 0.835 0.882 RG 46.00 38.00 m 549.00 38.00 l S
+BT /F1 8.0 Tf 0.350 0.420 0.520 rg 1 0 0 1 46.00 24.00 Tm (Drone Security Analyst Agent - Technical Report) Tj ET
+BT /F1 8.0 Tf 0.350 0.420 0.520 rg 1 0 0 1 497.00 24.00 Tm (Page 2 of 3) Tj ET
+endstream endobj
+9 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >> endobj
+10 0 obj << /Length 5849 >> stream
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 786.00 Tm (- Bug Caught & Fixed via TC05: Initial loitering tests revealed that inserting a video_frames row) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 772.50 Tm (prior to detected_objects caused the rolling streak query to examine the incomplete current frame) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 759.00 Tm (and exit early. Scoping the streak query to WHERE vf.frame_id < ? resolved this cleanly.) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 743.50 Tm (- Anti-Hallucination & Transparency: Enforced confidence=None on rule-based text detections,) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 730.00 Tm (explicit backend labeling \(simulated_scene_captioner vs. opencv_visual_heuristic vs. blip_vlm\), and) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 716.50 Tm (strictly SQL-grounded Q&A.) Tj ET
+BT /F2 13.0 Tf 0.059 0.161 0.322 rg 1 0 0 1 46.00 691.00 Tm (6. Limitations & Future Work \(With Unconstrained Time\)) Tj ET
+1.60 w 0.008 0.518 0.780 RG 46.00 685.00 m 549.00 685.00 l S
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 663.00 Tm (- Native Video-Language Models: Upgrade frame-by-frame captioning to temporal video models \(e.g.,) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 649.50 Tm (Qwen2-VL\) to reason directly over motion clips rather than static snapshots.) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 634.00 Tm (- Multi-Object Tracking: Integrate ByteTrack or DeepSORT across extracted OpenCV frames to preserve) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 620.50 Tm (persistent entity IDs in crowded scenes.) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 605.00 Tm (- Live RTSP & Multi-Drone Handoff: Stream real-time RTSP/WebRTC drone video over WebSockets and) Tj ET
+BT /F1 9.6 Tf 0.118 0.161 0.231 rg 1 0 0 1 54.00 591.50 Tm (automatically dispatch a backup drone when battery drops below 20%.) Tj ET
+BT /F2 13.0 Tf 0.059 0.161 0.322 rg 1 0 0 1 46.00 566.00 Tm (7. Reproducibility & Submission Artifacts) Tj ET
+1.60 w 0.008 0.518 0.780 RG 46.00 560.00 m 549.00 560.00 l S
+1.00 w 0.059 0.161 0.322 rg 46.00 526.00 503.00 22.00 re f
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 1 0 0 1 51.00 534.00 Tm (Deliverable) Tj ET
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 1 0 0 1 173.00 534.00 Tm (Repository Path) Tj ET
+BT /F2 8.4 Tf 1.000 1.000 1.000 rg 1 0 0 1 371.00 534.00 Tm (Purpose & Verification) Tj ET
+0.60 w 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 46.00 479.50 503.00 46.50 re B
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 512.00 Tm (Application Entry Point) Tj ET
+0.60 w 0.796 0.835 0.882 RG 168.00 479.50 m 168.00 526.00 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 173.00 512.00 Tm (app.py & config.py) Tj ET
+0.60 w 0.796 0.835 0.882 RG 366.00 479.50 m 366.00 526.00 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 371.00 512.00 Tm (Starts Flask server on) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 371.00 500.50 Tm (http://127.0.0.1:5000 and auto-seeds) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 371.00 489.00 Tm (SQLite DB) Tj ET
+0.60 w 0.973 0.980 0.988 rg 0.796 0.835 0.882 RG 46.00 444.50 503.00 35.00 re B
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 465.50 Tm (VLM & Agent Modules) Tj ET
+0.60 w 0.796 0.835 0.882 RG 168.00 444.50 m 168.00 479.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 173.00 465.50 Tm (modules/vlm_captioner.py,) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 173.00 454.00 Tm (modules/security_agent.py) Tj ET
+0.60 w 0.796 0.835 0.882 RG 366.00 444.50 m 366.00 479.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 371.00 465.50 Tm (BLIP/OpenCV captioning, 8-frame rolling) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 371.00 454.00 Tm (context, 1-sentence summary & Q&A) Tj ET
+0.60 w 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 46.00 409.50 503.00 35.00 re B
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 430.50 Tm (Design Artifacts) Tj ET
+0.60 w 0.796 0.835 0.882 RG 168.00 409.50 m 168.00 444.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 173.00 430.50 Tm (docs/DESIGN_ARTIFACTS.md) Tj ET
+0.60 w 0.796 0.835 0.882 RG 366.00 409.50 m 366.00 444.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 371.00 430.50 Tm (Mermaid system flowchart, sequence) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 371.00 419.00 Tm (diagram, ER schema, state diagrams) Tj ET
+0.60 w 0.973 0.980 0.988 rg 0.796 0.835 0.882 RG 46.00 374.50 503.00 35.00 re B
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 395.50 Tm (Testing Documentation) Tj ET
+0.60 w 0.796 0.835 0.882 RG 168.00 374.50 m 168.00 409.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 173.00 395.50 Tm (docs/TESTING_DOCUMENTATION.md & tests/) Tj ET
+0.60 w 0.796 0.835 0.882 RG 366.00 374.50 m 366.00 409.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 371.00 395.50 Tm (22 passing pytest cases \(TC01-TC12,) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 371.00 384.00 Tm (OpenCV video, Q&A, 100-frame scale\)) Tj ET
+0.60 w 1.000 1.000 1.000 rg 0.796 0.835 0.882 RG 46.00 339.50 503.00 35.00 re B
+BT /F2 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 51.00 360.50 Tm (Voiceover Script) Tj ET
+0.60 w 0.796 0.835 0.882 RG 168.00 339.50 m 168.00 374.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 173.00 360.50 Tm (docs/DEMO_VIDEO_VOICEOVER_SCRIPT.md) Tj ET
+0.60 w 0.796 0.835 0.882 RG 366.00 339.50 m 366.00 374.50 l S
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 371.00 360.50 Tm (5-minute narrated walkthrough guide for) Tj ET
+BT /F1 8.2 Tf 0.118 0.161 0.231 rg 1 0 0 1 371.00 349.00 Tm (recording the demo video) Tj ET
+0.60 w 0.796 0.835 0.882 RG 46.00 38.00 m 549.00 38.00 l S
+BT /F1 8.0 Tf 0.350 0.420 0.520 rg 1 0 0 1 46.00 24.00 Tm (Drone Security Analyst Agent - Technical Report) Tj ET
+BT /F1 8.0 Tf 0.350 0.420 0.520 rg 1 0 0 1 497.00 24.00 Tm (Page 3 of 3) Tj ET
+endstream endobj
+11 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >> endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000198 00000 n 
+0000000273 00000 n 
+0000000341 00000 n 
+0000007752 00000 n 
+0000007898 00000 n 
+0000017159 00000 n 
+0000017305 00000 n 
+0000023207 00000 n 
+trailer << /Size 12 /Root 1 0 R >>
+startxref
+23355
+%%EOF

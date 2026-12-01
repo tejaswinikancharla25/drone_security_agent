@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Drone Security Analyst Agent{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Control Room Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-icon">DS</div>
+        <div>
+          <div class="brand-title">DRONE ANALYST</div>
+          <div class="brand-subtitle">Security Control</div>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li>
+          <a href="/" class="nav-link-item {% if active_page == 'dashboard' %}active{% endif %}">
+            <span>Overview Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/monitoring" class="nav-link-item {% if active_page == 'monitoring' %}active{% endif %}">
+            <span>Live Drone Monitoring</span>
+          </a>
+        </li>
+        <li>
+          <a href="/frames" class="nav-link-item {% if active_page == 'frames' %}active{% endif %}">
+            <span>Video Frame Analysis</span>
+          </a>
+        </li>
+        <li>
+          <a href="/alerts" class="nav-link-item {% if active_page == 'alerts' %}active{% endif %}">
+            <span>Security Alerts</span>
+          </a>
+        </li>
+        <li>
+          <a href="/search" class="nav-link-item {% if active_page == 'search' %}active{% endif %}">
+            <span>Frame Index & Search</span>
+          </a>
+        </li>
+        <li>
+          <a href="/logs" class="nav-link-item {% if active_page == 'logs' %}active{% endif %}">
+            <span>Event Logs</span>
+          </a>
+        </li>
+        <li>
+          <a href="/analyst" class="nav-link-item {% if active_page == 'analyst' %}active{% endif %}">
+            <span>AI Analyst &amp; Q&amp;A</span>
+          </a>
+        </li>
+        <li>
+          <a href="/settings" class="nav-link-item {% if active_page == 'settings' %}active{% endif %}">
+            <span>Settings & Rules</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div>Unit: <strong class="text-info">DRONE_001</strong></div>
+        <div>Mode: <span id="sidebarSimMode">Simulated Patrol</span></div>
+        <div class="mt-1 text-warning" style="font-size: 0.68rem;">
+          Demo GPS Coordinates Only
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <h1 class="topbar-title">{% block page_heading %}Security Operations Center{% endblock %}</h1>
+        <div class="status-strip">
+          <span class="status-pill">
+            <span id="globalSimDot" class="dot-pulse idle"></span>
+            <span>SIM: <strong id="globalSimState">IDLE</strong></span>
+          </span>
+          <span class="status-pill">
+            <span>ZONE: <strong id="globalDroneLoc" class="text-info">--</strong></span>
+          </span>
+          <span class="status-pill">
+            <span>BATTERY: <strong id="globalBattery">--%</strong></span>
+          </span>
+          <span class="status-pill">
+            <span>ACTIVE ALERTS: <strong id="globalActiveAlerts" class="text-danger">0</strong></span>
+          </span>
+        </div>
+      </header>
+
+      <main class="content-body">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <!-- Shared Frame Details Modal -->
+  <div class="modal fade modal-dark" id="frameDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="frameModalTitle">Indexed Frame Details</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="frameModalBody">
+          Loading frame metadata...
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script>
+    // Global status bar updater + shared frame detail modal helper
+    async function refreshGlobalStatus() {
+      try {
+        const res = await fetch('/api/dashboard/stats');
+        if (!res.ok) return;
+        const data = await res.json();
+        const sim = data.simulation || {};
+        const state = sim.state || 'IDLE';
+        const dot = document.getElementById('globalSimDot');
+        const stateEl = document.getElementById('globalSimState');
+        const locEl = document.getElementById('globalDroneLoc');
+        const batEl = document.getElementById('globalBattery');
+        const alertEl = document.getElementById('globalActiveAlerts');
+
+        if (stateEl) stateEl.textContent = state;
+        if (dot) {
+          dot.className = 'dot-pulse ' + (
+            state === 'RUNNING' ? '' :
+            state === 'PAUSED' ? 'paused' :
+            state === 'STOPPED' ? 'stopped' : 'idle'
+          );
+        }
+        if (locEl) locEl.textContent = sim.current_location || (data.latest_telemetry?.location ?? '--');
+        if (batEl) {
+          const bat = data.kpis?.current_battery ?? 100;
+          batEl.textContent = bat + '%';
+          batEl.className = bat < 20 ? 'text-danger' : (bat < 45 ? 'text-warning' : 'text-success');
+        }
+        if (alertEl) alertEl.textContent = data.kpis?.active_alerts ?? 0;
+      } catch (e) {
+        console.debug('Global status poll failed:', e);
+      }
+    }
+
+    async function openFrameDetailModal(frameId) {
+      const modalEl = document.getElementById('frameDetailModal');
+      const titleEl = document.getElementById('frameModalTitle');
+      const bodyEl = document.getElementById('frameModalBody');
+      if (!modalEl) return;
+      titleEl.textContent = `Frame #${frameId} — Indexed Telemetry & Analysis`;
+      bodyEl.innerHTML = '<div class="text-muted">Loading frame details...</div>';
+
+      if (window.bootstrap && window.bootstrap.Modal) {
+        window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+      } else {
+        modalEl.classList.add('show');
+        modalEl.style.display = 'block';
+      }
+
+      try {
+        const res = await fetch(`/api/frames/${frameId}`);
+        const data = await res.json();
+        if (!res.ok) {
+          bodyEl.innerHTML = `<div class="alert alert-danger">${data.error || 'Failed to load frame.'}</div>`;
+          return;
+        }
+        const f = data.frame;
+        const t = data.telemetry || {};
+        const dets = data.detections || [];
+        const logs = data.event_logs || [];
+        const alerts = data.alerts || [];
+        const insight = data.insight || null;
+
+        const imgHtml = f.image_path
+          ? `<img src="/static/${f.image_path}" class="img-fluid rounded border border-info mb-3" style="max-height: 240px;" alt="Extracted Frame" />`
+          : `<div class="alert alert-secondary mb-3">Simulated Text Frame (no binary video image attached; metadata fully indexed in SQLite).</div>`;
+
+        const detRows = dets.length
+          ? dets.map(d => `
+              <tr>
+                <td><strong class="text-info">${d.object_name}</strong></td>
+                <td>${d.color || '-'}</td>
+                <td>${d.brand || '-'}</td>
+                <td>${d.model || '-'}</td>
+                <td>${d.activity || '-'}</td>
+                <td>${d.confidence !== null && d.confidence !== undefined ? d.confidence : 'N/A (Simulated)'}</td>
+              </tr>`).join('')
+          : '<tr><td colspan="6" class="text-muted">No objects detected in this frame.</td></tr>';
+
+        const alertRows = alerts.length
+          ? alerts.map(a => `
+              <div class="p-2 mb-2 rounded border border-danger bg-dark">
+                <span class="badge-priority badge-${a.priority.toLowerCase()}">${a.priority}</span>
+                <strong class="ms-2">${a.title}</strong>
+                <span class="ms-2 badge bg-secondary">${a.status}</span>
+                <div class="small text-muted mt-1">${a.description}</div>
+              </div>`).join('')
+          : '<div class="text-success small">No security alerts triggered for this frame.</div>';
+
+        bodyEl.innerHTML = `
+          ${imgHtml}
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <div class="p-3 rounded bg-dark border border-secondary">
+                <div class="small text-info fw-bold mb-2">FRAME METADATA</div>
+                <div><strong>Frame ID:</strong> #${f.frame_id}</div>
+                <div><strong>Timestamp:</strong> ${f.timestamp}</div>
+                <div><strong>Location:</strong> ${f.location}</div>
+                <div><strong>Description:</strong> ${f.description}</div>
+                <div><strong>Classification:</strong> ${logs[0]?.event_type || 'Normal Activity'}</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 rounded bg-dark border border-secondary">
+                <div class="small text-info fw-bold mb-2">CORRELATED TELEMETRY (DEMO GPS)</div>
+                <div><strong>Drone ID:</strong> ${t.drone_id || f.drone_id}</div>
+                <div><strong>Demo Lat / Lon:</strong> ${t.latitude ?? '--'}, ${t.longitude ?? '--'}</div>
+                <div><strong>Altitude:</strong> ${t.altitude ?? '--'} m | <strong>Speed:</strong> ${t.speed ?? '--'} m/s</div>
+                <div><strong>Battery:</strong> ${t.battery ?? '--'}% | <strong>Status:</strong> ${t.status ?? '--'}</div>
+              </div>
+            </div>
+          </div>
+          <h6 class="text-info">Detected Objects</h6>
+          <div class="table-responsive mb-3">
+            <table class="table-dark-custom">
+              <thead><tr><th>Object</th><th>Color</th><th>Brand</th><th>Model</th><th>Activity</th><th>Confidence</th></tr></thead>
+              <tbody>${detRows}</tbody>
+            </table>
+          </div>
+          <h6 class="text-info">Associated Alerts</h6>
+          ${alertRows}
+          ${insight ? `
+            <div class="mt-3 p-3 rounded bg-dark border border-info">
+              <div class="small text-info fw-bold mb-1">AI ANALYST VLM CAPTION &amp; RECOMMENDATION</div>
+              <div class="small mb-1"><strong>Caption (${insight.vlm_backend}):</strong> ${insight.vlm_caption}</div>
+              <div class="small text-muted mb-1"><strong>Context:</strong> ${insight.context_summary}</div>
+              <div class="small text-warning"><strong>Recommendation:</strong> ${insight.recommendation}</div>
+            </div>
+          ` : ''}
+        `;
+      } catch (err) {
+        bodyEl.innerHTML = `<div class="alert alert-danger">Error loading frame details.</div>`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      refreshGlobalStatus();
+      setInterval(refreshGlobalStatus, 4000);
+    });
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

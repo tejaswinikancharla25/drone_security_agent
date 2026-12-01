@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% block title %}Video Frame Analysis | Drone Security Analyst{% endblock %}
+{% block page_heading %}Video Frame Analysis (Simulated &amp; Real Video Modes){% endblock %}
+
+{% block content %}
+<!-- Mode A & Mode B Controls -->
+<div class="row g-3 mb-4">
+  <!-- Mode A: Custom Simulated Frame Injection -->
+  <div class="col-lg-6">
+    <div class="panel-card h-100">
+      <div class="panel-header">
+        <h2 class="panel-title">Mode A: Simulated Frame Analyzer</h2>
+        <span class="badge bg-info text-dark">Default Offline Mode</span>
+      </div>
+      <form id="simFrameForm" class="row g-2">
+        <div class="col-md-6">
+          <label class="form-label small text-muted">Monitored Location</label>
+          <select id="simLocation" class="form-select form-select-dark form-select-sm">
+            {% for loc in locations %}
+            <option value="{{ loc }}">{{ loc }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small text-muted">Timestamp (optional)</label>
+          <input id="simTimestamp" type="text" class="form-control form-control-dark form-control-sm" placeholder="2026-12-01 00:05:00" />
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small text-muted">Battery (%)</label>
+          <input id="simBattery" type="number" min="0" max="100" value="82" class="form-control form-control-dark form-control-sm" />
+        </div>
+        <div class="col-12">
+          <label class="form-label small text-muted">Frame Description</label>
+          <input id="simDescription" type="text" class="form-control form-control-dark form-control-sm" placeholder="e.g. Black car entering the restricted area" required />
+        </div>
+        <div class="col-12 d-flex align-items-center justify-content-between mt-2">
+          <button type="submit" class="btn btn-cyan btn-sm">Analyze &amp; Index Frame</button>
+          <span id="simFrameStatus" class="small text-muted"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mode B: Real Video Upload -->
+  <div class="col-lg-6">
+    <div class="panel-card h-100">
+      <div class="panel-header">
+        <h2 class="panel-title">Mode B: Real Video Upload (OpenCV + Optional YOLO)</h2>
+        <span class="badge {% if detector_caps.yolo_available %}bg-success{% else %}bg-secondary{% endif %}">
+          {% if detector_caps.yolo_available %}YOLO Ready{% else %}OpenCV Extract Mode{% endif %}
+        </span>
+      </div>
+      <p class="small text-muted mb-2">{{ detector_caps.yolo_status }}</p>
+      <form id="videoUploadForm" class="row g-2">
+        <div class="col-md-6">
+          <label class="form-label small text-muted">Select MP4 / AVI Video (max 50 MB)</label>
+          <input id="videoFileInput" type="file" accept=".mp4,.avi,.mov,.mkv" class="form-control form-control-dark form-control-sm" required />
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small text-muted">Zone</label>
+          <select id="videoLocation" class="form-select form-select-dark form-select-sm">
+            {% for loc in locations %}
+            <option value="{{ loc }}">{{ loc }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small text-muted">Interval (sec)</label>
+          <input id="videoInterval" type="number" min="1" max="30" value="2" class="form-control form-control-dark form-control-sm" />
+        </div>
+        <div class="col-12 d-flex align-items-center justify-content-between mt-2">
+          <button type="submit" class="btn btn-outline-info btn-sm">Upload &amp; Extract Frames</button>
+          <span id="videoUploadStatus" class="small text-muted"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Processed Video Frames Gallery / Table -->
+<div class="panel-card">
+  <div class="panel-header">
+    <h2 class="panel-title">Processed Frame Timeline</h2>
+    <button class="btn btn-sm btn-outline-light" onclick="loadProcessedFrames()">Refresh</button>
+  </div>
+  <div id="framesGallery" class="row g-3">
+    <div class="col-12 text-muted">Loading analyzed frames...</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadProcessedFrames() {
+  const res = await fetch('/api/search?limit=24');
+  const data = await res.json();
+  const frames = data.results || [];
+  const container = document.getElementById('framesGallery');
+
+  if (!frames.length) {
+    container.innerHTML = '<div class="col-12 text-muted">No processed frames found.</div>';
+    return;
+  }
+
+  container.innerHTML = frames.map(f => {
+    const prio = f.alert_priority || 'NONE';
+    const prioClass = prio === 'HIGH' ? 'badge-high' : prio === 'MEDIUM' ? 'badge-medium' : prio === 'LOW' ? 'badge-low' : 'badge-none';
+    const visual = f.image_path
+      ? `<img src="/static/${f.image_path}" class="frame-thumb-img" alt="Frame #${f.frame_id}" />`
+      : `<div class="frame-svg-placeholder">
+           <span>SIM CAM</span>
+           <span class="small text-muted">#${f.frame_id}</span>
+         </div>`;
+
+    return `
+      <div class="col-md-6 col-xl-4">
+        <div class="frame-visual-box h-100">
+          ${visual}
+          <div class="flex-grow-1 min-w-0">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <strong class="text-info">Frame #${f.frame_id} &bull; ${f.location}</strong>
+              <span class="badge-priority ${prioClass}">${prio === 'NONE' ? 'NORMAL' : prio}</span>
+            </div>
+            <div class="small text-muted mb-1">${f.timestamp}</div>
+            <div class="small mb-2">${f.description}</div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="small text-info">Obj: ${f.detected_objects}</span>
+              <button class="btn btn-sm btn-outline-info py-0 px-2" onclick="openFrameDetailModal(${f.frame_id})">Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadProcessedFrames();
+
+  document.getElementById('simFrameForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const statusEl = document.getElementById('simFrameStatus');
+    statusEl.textContent = 'Processing...';
+    const payload = {
+      location: document.getElementById('simLocation').value,
+      timestamp: document.getElementById('simTimestamp').value,
+      battery: document.getElementById('simBattery').value,
+      description: document.getElementById('simDescription').value,
+    };
+    const res = await fetch('/api/frames/simulate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      statusEl.textContent = `Indexed Frame #${data.result.frame_id} (${data.result.event_type})`;
+      statusEl.className = 'small text-success';
+      document.getElementById('simDescription').value = '';
+      await loadProcessedFrames();
+      if (typeof refreshGlobalStatus === 'function') refreshGlobalStatus();
+    } else {
+      statusEl.textContent = data.error || 'Error processing frame.';
+      statusEl.className = 'small text-danger';
+    }
+  });
+
+  document.getElementById('videoUploadForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const statusEl = document.getElementById('videoUploadStatus');
+    const fileInput = document.getElementById('videoFileInput');
+    if (!fileInput.files.length) return;
+    statusEl.textContent = 'Extracting frames with OpenCV...';
+    statusEl.className = 'small text-info';
+
+    const formData = new FormData();
+    formData.append('video', fileInput.files[0]);
+    formData.append('location', document.getElementById('videoLocation').value);
+    formData.append('interval', document.getElementById('videoInterval').value);
+
+    const res = await fetch('/api/frames/upload-video', { method: 'POST', body: formData });
+    const data = await res.json();
+    if (res.ok) {
+      statusEl.textContent = `Extracted & indexed ${data.frames_processed} frames.`;
+      statusEl.className = 'small text-success';
+      await loadProcessedFrames();
+    } else {
+      statusEl.textContent = data.error || 'Video upload failed.';
+      statusEl.className = 'small text-danger';
+    }
+  });
+});
+</script>
+{% endblock %}

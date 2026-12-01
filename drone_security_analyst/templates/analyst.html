@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% block title %}AI Security Analyst &amp; Q&amp;A | Drone Security Analyst{% endblock %}
+{% block page_heading %}AI Security Analyst Agent &amp; Video Summarization{% endblock %}
+
+{% block content %}
+<!-- Capabilities Banner -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-6">
+    <div class="panel-card h-100">
+      <div class="panel-header">
+        <h2 class="panel-title">1-Sentence Video &amp; Patrol Summarizer</h2>
+        <span class="badge bg-info text-dark">Bonus Feature</span>
+      </div>
+      <div class="row g-2 mb-3">
+        <div class="col-md-4">
+          <select id="sumLocation" class="form-select form-select-dark form-select-sm">
+            <option value="">All Zones</option>
+            {% for loc in locations %}
+            <option value="{{ loc }}">{{ loc }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <input id="sumStartTime" type="text" class="form-control form-control-dark form-control-sm" placeholder="Start (00:00)" />
+        </div>
+        <div class="col-md-3">
+          <input id="sumEndTime" type="text" class="form-control form-control-dark form-control-sm" placeholder="End (05:00)" />
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-cyan btn-sm w-100" onclick="loadVideoSummary()">Summarize</button>
+        </div>
+      </div>
+
+      <div class="p-3 rounded bg-dark border border-info mb-3">
+        <div class="small text-info fw-bold mb-1">ONE-SENTENCE EXECUTIVE SUMMARY</div>
+        <div id="oneSentenceSummary" class="fw-semibold">Generating summary...</div>
+      </div>
+
+      <div class="small text-info fw-bold mb-1">PRIORITIZED AGENT RECOMMENDATIONS</div>
+      <ul id="summaryRecommendations" class="small text-light ps-3 mb-2"></ul>
+      <div class="small text-muted" id="summaryStatsLine"></div>
+    </div>
+  </div>
+
+  <!-- Follow-Up Question Answering -->
+  <div class="col-lg-6">
+    <div class="panel-card h-100">
+      <div class="panel-header">
+        <h2 class="panel-title">Follow-Up Security Q&amp;A Agent</h2>
+        <span class="badge bg-info text-dark">{{ agent_caps.agent_mode }}</span>
+      </div>
+      <div class="d-flex flex-wrap gap-1 mb-2">
+        <button type="button" class="btn btn-sm btn-outline-info" onclick="askPreset('What objects were in the video?')">What objects were in the video?</button>
+        <button type="button" class="btn btn-sm btn-outline-danger" onclick="askPreset('Were there any high priority alerts?')">High priority alerts?</button>
+        <button type="button" class="btn btn-sm btn-outline-warning" onclick="askPreset('What happened between 00:00 and 05:00?')">Midnight activity?</button>
+        <button type="button" class="btn btn-sm btn-outline-info" onclick="askPreset('What happened at the Main Gate?')">Main Gate events?</button>
+        <button type="button" class="btn btn-sm btn-outline-light" onclick="askPreset('What is the drone battery status?')">Drone battery?</button>
+      </div>
+
+      <div id="qaHistoryBox" class="p-3 rounded bg-dark border border-secondary mb-3" style="height: 210px; overflow-y: auto;">
+        <div class="small text-muted">
+          Ask any follow-up question about indexed video frames, detected objects, alerts, timestamps, or recommended actions.
+        </div>
+      </div>
+
+      <form id="qaForm" class="d-flex gap-2">
+        <input id="qaInput" type="text" class="form-control form-control-dark form-control-sm" placeholder="Ask a follow-up question (e.g. What trucks were spotted?)..." required />
+        <button type="submit" class="btn btn-cyan btn-sm text-nowrap">Ask Agent</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Rolling Cross-Frame Context & Recommendations Table -->
+<div class="panel-card">
+  <div class="panel-header flex-wrap">
+    <div>
+      <h2 class="panel-title">VLM Frame Captions, Cross-Frame Context &amp; Recommendations</h2>
+      <div class="small text-muted">{{ vlm_caps.vlm_status }}</div>
+    </div>
+    <button class="btn btn-sm btn-outline-info" onclick="loadAgentContext()">Refresh Context</button>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table-dark-custom">
+      <thead>
+        <tr>
+          <th>Frame</th>
+          <th>VLM / Scene Caption</th>
+          <th>Rolling Context Window</th>
+          <th>Agent Recommendation</th>
+          <th>Inspect</th>
+        </tr>
+      </thead>
+      <tbody id="agentContextBody">
+        <tr><td colspan="5" class="text-muted">Loading AI analyst insights...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadVideoSummary() {
+  const params = new URLSearchParams();
+  const loc = document.getElementById('sumLocation').value;
+  const st = document.getElementById('sumStartTime').value.trim();
+  const en = document.getElementById('sumEndTime').value.trim();
+  if (loc) params.append('location', loc);
+  if (st) params.append('start_time', st);
+  if (en) params.append('end_time', en);
+
+  const res = await fetch(`/api/agent/summary?${params.toString()}`);
+  const data = await res.json();
+  document.getElementById('oneSentenceSummary').textContent = data.one_sentence_summary;
+
+  const recList = document.getElementById('summaryRecommendations');
+  recList.innerHTML = (data.key_recommendations || [])
+    .map(r => `<li>${r}</li>`).join('');
+
+  document.getElementById('summaryStatsLine').textContent =
+    `Frames: ${data.frames_analyzed} | HIGH alerts: ${data.high_alerts} | MEDIUM alerts: ${data.medium_alerts}`;
+}
+
+async function loadAgentContext() {
+  const res = await fetch('/api/agent/context?limit=16');
+  const data = await res.json();
+  const rows = data.insights || [];
+  const tbody = document.getElementById('agentContextBody');
+
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="text-muted">No frame insights recorded yet.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td class="text-nowrap">
+        <strong>#${r.frame_id}</strong><br/>
+        <span class="small text-info">${r.location}</span><br/>
+        <span class="small text-muted">${r.timestamp}</span>
+      </td>
+      <td>
+        <div>${r.vlm_caption || r.description}</div>
+        <span class="badge bg-secondary mt-1" style="font-size: 0.65rem;">${r.vlm_backend || 'simulated'}</span>
+      </td>
+      <td class="small text-muted">${r.context_summary || '--'}</td>
+      <td class="small">${r.recommendation || '--'}</td>
+      <td>
+        <button class="btn btn-sm btn-outline-info py-0 px-2" onclick="openFrameDetailModal(${r.frame_id})">Details</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function appendQaMessage(role, text, frames = []) {
+  const box = document.getElementById('qaHistoryBox');
+  const wrapper = document.createElement('div');
+  wrapper.className = 'mb-2 p-2 rounded ' + (role === 'user' ? 'bg-secondary bg-opacity-25 text-end' : 'border border-info bg-opacity-10');
+  const badge = role === 'user' ? '<span class="badge bg-primary me-1">Operator</span>' : '<span class="badge bg-info text-dark me-1">Agent</span>';
+  const frameLinks = (frames && frames.length)
+    ? '<div class="mt-1">' + frames.slice(0, 4).map(f =>
+        `<button type="button" class="btn btn-xs btn-outline-info py-0 px-1 me-1" style="font-size:0.7rem;" onclick="openFrameDetailModal(${f.frame_id})">Frame #${f.frame_id}</button>`
+      ).join('') + '</div>'
+    : '';
+  wrapper.innerHTML = `<div class="small">${badge} ${text}</div>${frameLinks}`;
+  box.appendChild(wrapper);
+  box.scrollTop = box.scrollHeight;
+}
+
+async function askQuestion(question) {
+  appendQaMessage('user', question);
+  const res = await fetch('/api/agent/ask', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question }),
+  });
+  const data = await res.json();
+  if (res.ok) {
+    appendQaMessage('agent', data.answer, data.matching_frames || []);
+  } else {
+    appendQaMessage('agent', data.error || 'Error answering question.');
+  }
+}
+
+function askPreset(q) {
+  document.getElementById('qaInput').value = q;
+  askQuestion(q);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadVideoSummary();
+  loadAgentContext();
+
+  document.getElementById('qaForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = document.getElementById('qaInput');
+    const q = input.value.trim();
+    if (!q) return;
+    input.value = '';
+    await askQuestion(q);
+  });
+});
+</script>
+{% endblock %}
